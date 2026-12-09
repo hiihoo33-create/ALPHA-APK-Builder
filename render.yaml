@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: alpha-apk-builder-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: GITHUB_REPO
+        value: hiihoo33-create/ALPHA-APK-Builder
+      - key: GITHUB_WORKFLOW
+        value: blank.yml
+      - key: GITHUB_BRANCH
+        value: main
