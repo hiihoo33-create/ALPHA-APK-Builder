@@ -31,9 +31,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      
       - name: Build APK
         working-directory: source
-        run: gradle --no-daemon assembleDebug
+        run: |
+          cat > /tmp/force-jvm17.gradle <<'EOF'
+          gradle.projectsEvaluated {
+            gradle.rootProject.allprojects {
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                sourceCompatibility = '17'
+                targetCompatibility = '17'
+              }
+            }
+          }
+          EOF
+          gradle --init-script /tmp/force-jvm17.gradle --no-daemon assembleDebug
+
 
       - uses: actions/upload-artifact@v4
         with:
