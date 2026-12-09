@@ -1,0 +1,41 @@
+
+name: Build ALPHA APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ALPHA_APK_Builder_v2_Full_Package(1).zip'
+      - '.github/workflows/android-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          mkdir source
+          unzip -q 'ALPHA_APK_Builder_v2_Full_Package(1).zip' -d source
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: source
+        run: gradle --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALPHA-APK-Builder
+          path: source/app/build/outputs/apk/debug/*.apk
