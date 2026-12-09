@@ -6,7 +6,7 @@ on:
   push:
     paths:
       - 'ALPHA_APK_Builder_v2_Full_Package(1).zip'
-      - '.github/workflows/android-build.yml'
+      - '.github/workflows/blank.yml'
 
 permissions:
   contents: read
